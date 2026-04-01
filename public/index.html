@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="Vault · Screen Share">
+  <meta property="og:description" content="Share your screen instantly using a 6-letter token. No account, no plugins.">
+  <title>Vault · Screen Share</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f4faf4;
+      --bg2: #eaf5ea;
+      --w: #ffffff;
+      --ink: #0c1a0c;
+      --i2: #3d5c3d;
+      --i3: #7a9a7a;
+      --bd: #cce5cc;
+      --bd2: #b0d4b0;
+      --ac: #18a558;
+      --ac2: #13874a;
+      --ac-s: #e6f7ed;
+      --ac-ss: #ccefda;
+      --rd: #e03535;
+      --rd-s: #fdf0f0;
+      --amber: #d97706;
+      --amber-s: #fffbeb;
+      --sh: 0 1px 4px rgba(0, 60, 0, .06), 0 0 0 1px rgba(0, 60, 0, .05);
+      --shh: 0 8px 32px rgba(0, 60, 0, .10), 0 0 0 1px rgba(0, 60, 0, .06);
+      --sh-card: 0 2px 12px rgba(0, 60, 0, .08), 0 0 0 1px rgba(0, 60, 0, .04);
+      --r: 16px;
+      --r-sm: 10px;
+      --r-lg: 22px;
+      --r-xl: 28px;
+      --r-full: 999px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    /* ═══ NAV ═══ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: rgba(244, 250, 244, .92);
+      backdrop-filter: blur(24px) saturate(1.6);
+      border-bottom: 1px solid var(--bd);
+    }
+
+    .logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--ac);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 16px;
+      height: 16px;
+      color: #fff;
+    }
+
+    .logo-badge {
+      background: var(--ac-s);
+      color: var(--ac2);
+      border: 1px solid var(--ac-ss);
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .nav-btn {
+      background: var(--ac);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: var(--r-full);
+      font-size: 13px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s, transform .15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .nav-btn:hover {
+      background: var(--ac2);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ═══ PAGES ═══ */
+    .page {
+      display: none;
+      padding-top: 56px;
+      min-height: 100vh;
+    }
+
+    .page.on {
+      display: block;
+    }
+
+    /* ═══ HOME ═══ */
+    .home {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 56px 20px 80px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--w);
+      border: 1px solid var(--bd);
+      border-radius: var(--r-full);
+      padding: 5px 13px 5px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--i2);
+      margin-bottom: 24px;
+      box-shadow: var(--sh);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ac);
+      animation: pulse-green 2s infinite;
+    }
+
+    @keyframes pulse-green {
+
+      0%,
+      100% {
+        box-shadow: 0 0 0 2px rgba(24, 165, 88, .2)
+      }
+
+      50% {
+        box-shadow: 0 0 0 5px rgba(24, 165, 88, .06)
+      }
+    }
+
+    h1 {
+      font-size: clamp(40px, 9vw, 76px);
+      font-weight: 900;
+      line-height: 1.01;
+      letter-spacing: -2.5px;
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--ac);
+    }
+
+    .sub {
+      font-size: clamp(14px, 2.5vw, 17px);
+      color: var(--i2);
+      line-height: 1.7;
+      max-width: 460px;
+      margin-bottom: 40px;
+    }
+
+    .cg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    .cc {
+      background: var(--w);
+      border-radius: var(--r-xl);
+      padding: 26px 22px;
+      cursor: pointer;
+      transition: all .22s;
+      box-shadow: var(--sh-card);
+      border: 1.5px solid var(--bd);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cc::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--r-xl);
+      background: linear-gradient(135deg, rgba(24, 165, 88, .04), transparent);
+      opacity: 0;
+      transition: opacity .22s;
+    }
+
+    .cc:hover {
+      box-shadow: var(--shh);
+      transform: translateY(-3px);
+      border-color: var(--ac);
+    }
+
+    .cc:hover::after {
+      opacity: 1;
+    }
+
+    .cc-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--ac-s);
+      border: 1px solid var(--ac-ss);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .cc-icon svg {
+      width: 22px;
+      height: 22px;
+      color: var(--ac);
+    }
+
+    .cc-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      margin-bottom: 5px;
+    }
+
+    .cc-desc {
+      font-size: 13px;
+      color: var(--i2);
+      line-height: 1.55;
+    }
+
+    .cc-arr {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #fff;
+      margin-top: 14px;
+      transition: transform .2s;
+    }
+
+    .cc-arr svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .cc:hover .cc-arr {
+      transform: translateX(4px);
+    }
+
+    .how {
+      background: var(--ink);
+      border-radius: var(--r-xl);
+      padding: 44px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(24, 165, 88, .15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .how-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ac);
+      margin-bottom: 8px;
+    }
+
+    .how-title {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      color: #fff;
+      margin-bottom: 32px;
+    }
+
+    .sg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .sc {
+      background: rgba(255, 255, 255, .05);
+      border-radius: var(--r);
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .sc-icon {
+      margin-bottom: 12px;
+      color: var(--ac);
+    }
+
+    .sc-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .sc-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .sc-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .42);
+      line-height: 1.65;
+    }
+
+    /* ═══ INNER PAGES ═══ */
+    .xw {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 30px 18px 80px;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--w);
+      border: 1.5px solid var(--bd);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      box-shadow: var(--sh);
+      flex-shrink: 0;
+      color: var(--i2);
+    }
+
+    .back-btn:hover {
+      border-color: var(--ac);
+      color: var(--ac);
+    }
+
+    .back-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .page-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+    }
+
+    /* ═══ STEPS ═══ */
+    .step {
+      display: none;
+    }
+
+    .step.on {
+      display: block;
+      animation: slide-up .28s ease;
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(10px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    /* ═══ CARD ═══ */
+    .card {
+      background: var(--w);
+      border-radius: var(--r-xl);
+      padding: 22px;
+      margin-bottom: 12px;
+      box-shadow: var(--sh-card);
+      border: 1px solid var(--bd);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -.3px;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--i2);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    /* ═══ NOTICES ═══ */
+    .nt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--r-sm);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .nt-icon {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .nt-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .nb {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+    }
+
+    .nb .nt-icon {
+      color: #2563eb;
+    }
+
+    .na {
+      background: var(--amber-s);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    .na .nt-icon {
+      color: var(--amber);
+    }
+
+    .ng {
+      background: var(--ac-s);
+      border: 1px solid var(--ac-ss);
+      color: var(--ac2);
+    }
+
+    .ng .nt-icon {
+      color: var(--ac);
+    }
+
+    .nr {
+      background: var(--rd-s);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .nr .nt-icon {
+      color: var(--rd);
+    }
+
+    /* ═══ SPINNER ═══ */
+    .spin {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid rgba(24, 165, 88, .2);
+      border-top-color: var(--ac);
+      border-radius: 50%;
+      animation: spinning .7s linear infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes spinning {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    /* ═══ BUTTONS ═══ */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--r);
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all .2s;
+      width: 100%;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--ac);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--ac2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(24, 165, 88, .25);
+    }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: #1a2e1a;
+      transform: translateY(-1px);
+    }
+
+    .btn-danger {
+      background: var(--rd);
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ac);
+      border: 1.5px solid var(--ac-ss);
+    }
+
+    .btn-ghost:hover {
+      background: var(--ac-s);
+    }
+
+    .btn:disabled {
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .mt {
+      margin-top: 10px;
+    }
+
+    /* ═══ TOKEN CODE ═══ */
+    .token-block {
+      background: var(--bg);
+      border: 2px solid var(--bd);
+      border-radius: var(--r-lg);
+      padding: 20px 14px 16px;
+      text-align: center;
+      margin: 14px 0;
+      cursor: pointer;
+      transition: all .22s;
+      user-select: none;
+    }
+
+    .token-block:hover {
+      border-color: var(--ac);
+      background: var(--ac-s);
+    }
+
+    .token-block:active {
+      transform: scale(.98);
+    }
+
+    .token-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--i3);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .token-label svg {
+      width: 10px;
+      height: 10px;
+    }
+
+    .token-val {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(36px, 11vw, 54px);
+      font-weight: 500;
+      letter-spacing: 10px;
+      color: var(--ac);
+      display: block;
+      line-height: 1;
+    }
+
+    .token-hint {
+      font-size: 12px;
+      color: var(--i3);
+      margin-top: 10px;
+    }
+
+    /* ═══ TOKEN INPUT ═══ */
+    .token-input {
+      display: block;
+      width: 100%;
+      padding: 16px 12px;
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(28px, 9vw, 44px);
+      font-weight: 500;
+      letter-spacing: 10px;
+      text-align: center;
+      text-transform: uppercase;
+      border: 2px solid var(--bd);
+      border-radius: var(--r-lg);
+      background: var(--w);
+      color: var(--ink);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      margin: 12px 0;
+      caret-color: var(--ac);
+    }
+
+    .token-input:focus {
+      border-color: var(--ac);
+      box-shadow: 0 0 0 4px rgba(24, 165, 88, .1);
+    }
+
+    .token-input::placeholder {
+      color: var(--bd);
+      letter-spacing: 6px;
+      font-size: clamp(20px, 6vw, 32px);
+    }
+
+    /* ═══ SCREEN PREVIEW ═══ */
+    .screen-wrap {
+      position: relative;
+      background: #0c1a0c;
+      border-radius: var(--r);
+      overflow: hidden;
+      margin: 14px 0;
+      aspect-ratio: 16/9;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .18);
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #0c1a0c;
+    }
+
+    .screen-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(12, 26, 12, .8);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .screen-overlay.hidden {
+      display: none;
+    }
+
+    .so-icon {
+      color: var(--ac);
+      margin-bottom: 4px;
+    }
+
+    .so-icon svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .so-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .so-sub {
+      font-size: 13px;
+      opacity: .55;
+    }
+
+    .fs-btn {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(12, 26, 12, .7);
+      color: #fff;
+      border: none;
+      border-radius: var(--r-sm);
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background .2s;
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .fs-btn:hover {
+      background: rgba(12, 26, 12, .92);
+    }
+
+    .fs-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* ═══ SHARE LINK ═══ */
+    .share-box {
+      background: var(--ac-s);
+      border: 1.5px solid var(--ac-ss);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      margin: 14px 0;
+    }
+
+    .share-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ac2);
+      margin-bottom: 8px;
+    }
+
+    .share-url {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--ac2);
+      word-break: break-all;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .share-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sa-btn {
+      padding: 8px 14px;
+      border-radius: var(--r-full);
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .sa-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .sa-copy {
+      background: var(--ac);
+      color: #fff;
+    }
+
+    .sa-copy:hover {
+      background: var(--ac2);
+    }
+
+    .sa-wa {
+      background: #25d366;
+      color: #fff;
+    }
+
+    .sa-wa:hover {
+      background: #1aad55;
+    }
+
+    /* ═══ VIEWER ROW ═══ */
+    .stat-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--bd);
+      border-radius: var(--r);
+      padding: 13px 15px;
+      margin: 10px 0;
+    }
+
+    .stat-icon {
+      color: var(--ac);
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .stat-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--i2);
+    }
+
+    /* ═══ LIVE BADGE ═══ */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ac-s);
+      border: 1px solid var(--ac-ss);
+      border-radius: var(--r-full);
+      padding: 5px 12px 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ac2);
+    }
+
+    /* ═══ DONE CARD ═══ */
+    .done-wrap {
+      text-align: center;
+      padding: 32px 14px;
+    }
+
+    .done-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--ac-s);
+      border: 2px solid var(--ac-ss);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ac);
+      margin: 0 auto 16px;
+      animation: pop .5s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .done-circle svg {
+      width: 32px;
+      height: 32px;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1
+      }
+    }
+
+    .done-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -.5px;
+      margin-bottom: 8px;
+    }
+
+    .done-text {
+      font-size: 14px;
+      color: var(--i2);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* ═══ DEBUG ═══ */
+    .dbg {
+      background: #0c1a0c;
+      color: #86efac;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      border-radius: var(--r);
+      padding: 12px 14px;
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      line-height: 1.7;
+      display: none;
+    }
+
+    .dbg.show {
+      display: block;
+    }
+
+    .dbg p {
+      margin: 0;
+    }
+
+    .dbg .err {
+      color: #f87171;
+    }
+
+    .dbg .ok {
+      color: #86efac;
+    }
+
+    .dbg .info {
+      color: #93c5fd;
+    }
+
+    .dbg-toggle {
+      font-size: 11px;
+      color: var(--i3);
+      cursor: pointer;
+      text-decoration: underline;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    /* ═══════════════════════════════════
+       CHAT SYSTEM
+    ═══════════════════════════════════ */
+
+    /* Chat Panel — floats over screen */
+    .chat-panel {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 320px;
+      height: 480px;
+      background: var(--w);
+      border: 1px solid var(--bd);
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      box-shadow: 0 -4px 40px rgba(0, 60, 0, .12);
+      display: none;
+      flex-direction: column;
+      z-index: 300;
+      overflow: hidden;
+      transition: height .3s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .chat-panel.open {
+      display: flex;
+    }
+
+    .chat-panel.minimized {
+      height: 56px;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--bd);
+      background: var(--w);
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .chat-header-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .chat-header-icon {
+      color: var(--ac);
+    }
+
+    .chat-header-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .chat-header-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -.2px;
+    }
+
+    .chat-header-sub {
+      font-size: 11px;
+      color: var(--i3);
+      margin-top: 1px;
+    }
+
+    .chat-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chat-hbtn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: var(--bg);
+      color: var(--i2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+
+    .chat-hbtn:hover {
+      background: var(--ac-s);
+      color: var(--ac);
+    }
+
+    .chat-hbtn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      scroll-behavior: smooth;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: var(--bd);
+      border-radius: 2px;
+    }
+
+    /* Message groups */
+    .msg-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 8px;
+    }
+
+    .msg-group.self {
+      align-items: flex-end;
+    }
+
+    .msg-group.other {
+      align-items: flex-start;
+    }
+
+    .msg-meta {
+      font-size: 11px;
+      color: var(--i3);
+      font-weight: 600;
+      padding: 0 4px;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .msg-meta .role-badge {
+      background: var(--ac-s);
+      color: var(--ac2);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    .msg-meta .role-badge.viewer {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .msg-bubble {
+      max-width: 220px;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      border-radius: 16px;
+      word-break: break-word;
+      position: relative;
+    }
+
+    .msg-group.self .msg-bubble {
+      background: var(--ac);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-group.other .msg-bubble {
+      background: var(--bg2);
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+      border: 1px solid var(--bd);
+    }
+
+    .msg-bubble.continued {
+      border-radius: 16px;
+    }
+
+    .msg-group.self .msg-bubble.continued {
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-group.other .msg-bubble.continued {
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-time {
+      font-size: 10px;
+      opacity: .6;
+      margin-top: 3px;
+      padding: 0 4px;
+    }
+
+    /* System message */
+    .msg-system {
+      text-align: center;
+      font-size: 11px;
+      color: var(--i3);
+      font-weight: 500;
+      padding: 4px 10px;
+      background: var(--bg2);
+      border-radius: 20px;
+      margin: 6px auto;
+      max-width: 80%;
+      border: 1px solid var(--bd);
+    }
+
+    /* Reactions */
+    .msg-reactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    .reaction-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg2);
+      border: 1px solid var(--bd);
+      border-radius: 20px;
+      padding: 2px 7px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: inherit;
+    }
+
+    .reaction-pill:hover {
+      background: var(--ac-s);
+      border-color: var(--ac-ss);
+    }
+
+    .reaction-pill.mine {
+      background: var(--ac-s);
+      border-color: var(--ac-ss);
+    }
+
+    .reaction-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--i2);
+    }
+
+    /* Typing indicator */
+    .typing-bar {
+      padding: 6px 14px;
+      font-size: 11px;
+      color: var(--i3);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--i3);
+      animation: typing-dot 1.2s infinite;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes typing-dot {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(.8);
+        opacity: .4;
+      }
+
+      40% {
+        transform: scale(1.1);
+        opacity: 1;
+      }
+    }
+
+    /* Chat input area */
+    .chat-input-area {
+      border-top: 1px solid var(--bd);
+      padding: 10px 12px;
+      background: var(--w);
+      flex-shrink: 0;
+    }
+
+    .chat-toolbar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .chat-tool-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--i3);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+    }
+
+    .chat-tool-btn:hover {
+      background: var(--bg2);
+      color: var(--ac);
+    }
+
+    .chat-tool-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Quick reactions toolbar */
+    .quick-reactions {
+      display: none;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 8px;
+      padding: 8px;
+      background: var(--bg2);
+      border-radius: var(--r);
+      border: 1px solid var(--bd);
+    }
+
+    .quick-reactions.open {
+      display: flex;
+    }
+
+    .qr-btn {
+      font-size: 18px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: transform .15s;
+      line-height: 1;
+    }
+
+    .qr-btn:hover {
+      transform: scale(1.3);
+      background: var(--bg);
+    }
+
+    .chat-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .chat-textarea {
+      flex: 1;
+      border: 1.5px solid var(--bd);
+      border-radius: var(--r);
+      padding: 9px 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      resize: none;
+      outline: none;
+      max-height: 90px;
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 38px;
+    }
+
+    .chat-textarea:focus {
+      border-color: var(--ac);
+      box-shadow: 0 0 0 3px rgba(24, 165, 88, .09);
+      background: var(--w);
+    }
+
+    .chat-textarea::placeholder {
+      color: var(--i3);
+    }
+
+    .chat-send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-sm);
+      background: var(--ac);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+
+    .chat-send-btn:hover {
+      background: var(--ac2);
+      transform: scale(1.05);
+    }
+
+    .chat-send-btn:disabled {
+      opacity: .3;
+      pointer-events: none;
+    }
+
+    .chat-send-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Unread badge on floating button */
+    .chat-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--ac);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 20px rgba(24, 165, 88, .35);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 299;
+      transition: all .2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .chat-fab:hover {
+      background: var(--ac2);
+      transform: scale(1.08);
+    }
+
+    .chat-fab.visible {
+      display: flex;
+    }
+
+    .chat-fab svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .unread-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      background: var(--rd);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+      border: 2px solid var(--w);
+      display: none;
+    }
+
+    .unread-badge.show {
+      display: flex;
+    }
+
+    /* Highlight last message briefly */
+    @keyframes msg-pop {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .msg-new {
+      animation: msg-pop .25s ease;
+    }
+
+    /* ═══ RESPONSIVE ═══ */
+    @media(max-width: 600px) {
+      .cg {
+        grid-template-columns: 1fr;
+      }
+
+      .sg {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .how {
+        padding: 30px 20px;
+      }
+
+      .home {
+        padding: 40px 14px 64px;
+      }
+
+      .xw {
+        padding: 20px 12px 80px;
+      }
+
+      .card {
+        padding: 18px 15px;
+      }
+
+      .chat-panel {
+        width: 100%;
+        border-radius: var(--r-xl) var(--r-xl) 0 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav>
+    <a class="logo" href="/" onclick="goHome(); return false;">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8M12 17v4" />
+        </svg>
+      </div>
+      Vault
+      <span class="logo-badge">Screen</span>
+    </a>
+    <button class="nav-btn" onclick="showPage('share')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </svg>
+      Share screen
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════
+       HOME
+  ══════════════════════════ -->
+  <div class="page on" id="pg-home">
+    <div class="home">
+      <div class="hero-tag">
+        <span class="live-dot"></span>
+        No plugins · No account · WebRTC encrypted
+      </div>
+      <h1>Share your screen<br>with <em>anyone.</em><br>Instantly.</h1>
+      <p class="sub">Generate a 6-letter token, share it. Anyone can watch your screen live and chat in real-time — no
+        downloads, no signup required.</p>
+
+      <div class="cg">
+        <div class="cc" onclick="showPage('share')">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <div class="cc-title">Share screen</div>
+          <div class="cc-desc">Pick a window or tab. Get a token. Share it instantly.</div>
+          <div class="cc-arr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+        <div class="cc" onclick="showPage('watch')">
+          <div class="cc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <div class="cc-title">Watch screen</div>
+          <div class="cc-desc">Enter the 6-letter token. See it live and chat.</div>
+          <div class="cc-arr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="how">
+        <div class="how-label">How it works</div>
+        <div class="how-title">Live, private, direct.</div>
+        <div class="sg">
+          <div class="sc">
+            <div class="sc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+            <div class="sc-title">6-letter token</div>
+            <div class="sc-desc">Get a unique code. Share via message, email, or WhatsApp.</div>
+          </div>
+          <div class="sc">
+            <div class="sc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </div>
+            <div class="sc-title">Peer-to-peer</div>
+            <div class="sc-desc">Video streams directly. Server never sees your screen.</div>
+          </div>
+          <div class="sc">
+            <div class="sc-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <div class="sc-title">Live chat</div>
+            <div class="sc-desc">Chat, react, and collaborate while sharing. Messages disappear when session ends.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       SHARE SCREEN
+  ══════════════════════════ -->
+  <div class="page" id="pg-share">
+    <div class="xw">
+      <div class="page-header">
+        <button class="back-btn" onclick="goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <div class="page-title">Share screen</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div class="step on" id="sh1">
+        <div class="card">
+          <div class="card-title">Pick what to share</div>
+          <div class="card-sub">Choose a tab, window, or your entire screen.</div>
+          <div class="nt nb">
+            <span class="nt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg></span>
+            <span>Your browser will ask you to pick a screen, window, or tab. Share only what you're comfortable
+              showing.</span>
+          </div>
+          <div class="nt ng">
+            <span class="nt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg></span>
+            <span>Video goes directly to viewers — our server never sees your screen content.</span>
+          </div>
+        </div>
+        <button class="btn btn-primary mt" onclick="startCapture()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" />
+            <path d="M8 21h8M12 17v4" />
+          </svg>
+          Start screen capture
+        </button>
+      </div>
+
+      <!-- Step 2: Preview & token -->
+      <div class="step" id="sh2">
+        <div class="card">
+          <div class="card-title">Your screen preview</div>
+          <div class="card-sub">Looking good! Share the token below.</div>
+          <div class="screen-wrap" id="host-screen-wrap">
+            <video id="host-video" autoplay muted playsinline></video>
+            <div class="screen-overlay" id="host-overlay">
+              <div class="so-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" />
+                  <path d="M8 21h8M12 17v4" />
+                </svg>
+              </div>
+              <div class="so-title">Starting capture…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Session token</div>
+          <div class="card-sub">Share this with anyone who wants to watch.</div>
+          <div id="h-status" class="nt na">
+            <span class="nt-icon"><span class="spin"></span></span>
+            <span id="h-st-txt">Connecting to server…</span>
+          </div>
+          <div class="token-block" onclick="copyToken()">
+            <div class="token-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="8" y="2" width="8" height="4" rx="1" />
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                </rect>
+              </svg>
+              Tap to copy
+            </div>
+            <span class="token-val" id="htoken">······</span>
+            <div class="token-hint" id="htoken-hint">Generating…</div>
+          </div>
+
+          <div class="share-box" id="share-link-box" style="display:none">
+            <div class="share-lbl">Watch link · active while sharing</div>
+            <div class="share-url" id="share-link-url">—</div>
+            <div class="share-actions">
+              <button class="sa-btn sa-copy" onclick="copyShareLink()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                Copy link
+              </button>
+              <button class="sa-btn sa-wa" onclick="shareWhatsApp()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+                WhatsApp
+              </button>
+            </div>
+          </div>
+
+          <div class="stat-row" id="viewer-row" style="display:none">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div>
+              <div class="stat-title" id="viewer-count-txt">0 viewers watching</div>
+              <div class="stat-sub">Live session active</div>
+            </div>
+          </div>
+
+          <div class="nt nb" style="margin-top:8px">
+            <span class="nt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg></span>
+            <span>Viewer: open Vault Screen → <strong>Watch screen</strong> → enter token.</span>
+          </div>
+          <span class="dbg-toggle" onclick="toggleDbg('hdbg')">show debug log</span>
+          <div class="dbg" id="hdbg"></div>
+        </div>
+
+        <button class="btn btn-danger" onclick="stopShare()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+          </svg>
+          Stop sharing
+        </button>
+      </div>
+
+      <!-- Step 3: Stopped -->
+      <div class="step" id="sh3">
+        <div class="card">
+          <div class="done-wrap">
+            <div class="done-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </div>
+            <div class="done-title">Session ended</div>
+            <div class="done-text">Your screen is no longer shared. Viewers have been disconnected.</div>
+            <button class="btn btn-primary" onclick="resetShare()">Share again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       WATCH SCREEN
+  ══════════════════════════ -->
+  <div class="page" id="pg-watch">
+    <div class="xw">
+      <div class="page-header">
+        <button class="back-btn" onclick="goHome()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <div class="page-title">Watch screen</div>
+      </div>
+
+      <!-- Step 1: Enter token -->
+      <div class="step on" id="wt1">
+        <div class="card">
+          <div class="card-title">Enter the token</div>
+          <div class="card-sub">Ask the sharer for their 6-letter token.</div>
+          <div class="nt nb">
+            <span class="nt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg></span>
+            <span>Sharer opens Vault → <strong>Share screen</strong> → gets a token → sends it to you.</span>
+          </div>
+          <input class="token-input" type="text" id="winput" maxlength="6" placeholder="AAAAAA" autocomplete="off"
+            autocorrect="off" autocapitalize="characters" spellcheck="false"
+            oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'');document.getElementById('wbtn').disabled=this.value.length<4">
+          <button class="btn btn-primary mt" id="wbtn" disabled onclick="doWatch()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            Watch
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Connecting -->
+      <div class="step" id="wt2">
+        <div class="card">
+          <div class="card-title">Connecting…</div>
+          <div class="card-sub">Establishing connection to the sharer.</div>
+          <div id="w-status" class="nt na">
+            <span class="nt-icon"><span class="spin"></span></span>
+            <span id="w-st-txt">Connecting to server…</span>
+          </div>
+          <span class="dbg-toggle" onclick="toggleDbg('wdbg')">show debug log</span>
+          <div class="dbg" id="wdbg"></div>
+          <div id="werr" style="display:none;margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Watching -->
+      <div class="step" id="wt3">
+        <div class="card">
+          <div class="card-title">Live screen</div>
+          <div class="card-sub" id="wsub">Watching live…</div>
+          <div class="screen-wrap">
+            <video id="watch-video" autoplay playsinline></video>
+            <div class="screen-overlay" id="watch-overlay">
+              <div class="so-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.19 15.9 19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </div>
+              <div class="so-title">Waiting for stream…</div>
+              <div class="so-sub">The sharer's screen will appear here</div>
+            </div>
+            <button class="fs-btn" onclick="goFullscreen()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3" />
+              </svg>
+              Fullscreen
+            </button>
+          </div>
+          <div class="live-badge" style="margin-top:10px">
+            <span class="live-dot"></span> Live
+          </div>
+          <div class="nt ng" style="margin-top:10px">
+            <span class="nt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg></span>
+            <span>Stream is direct peer-to-peer. Server cannot see the screen content.</span>
+          </div>
+        </div>
+        <button class="btn btn-dark" onclick="stopWatch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+          Leave session
+        </button>
+      </div>
+
+      <!-- Step 4: Disconnected -->
+      <div class="step" id="wt4">
+        <div class="card">
+          <div class="done-wrap">
+            <div class="done-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="15" rx="2" />
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M12 12v5M9 12v5" />
+              </svg>
+            </div>
+            <div class="done-title">Session ended</div>
+            <div class="done-text" id="wt4-msg">The sharer has stopped their screen share.</div>
+            <button class="btn btn-primary" onclick="resetWatch()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M19 12H5M12 5l-7 7 7 7" />
+              </svg>
+              Back
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       CHAT PANEL
+  ══════════════════════════ -->
+  <div class="chat-panel" id="chat-panel">
+    <div class="chat-header" onclick="toggleChat()">
+      <div class="chat-header-left">
+        <div class="chat-header-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="chat-header-title">Session Chat</div>
+          <div class="chat-header-sub" id="chat-sub">Connected</div>
+        </div>
+      </div>
+      <div class="chat-header-actions" onclick="e => e.stopPropagation()">
+        <button class="chat-hbtn" id="chat-clear-btn" onclick="event.stopPropagation(); clearChat()"
+          title="Clear messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          </svg>
+        </button>
+        <button class="chat-hbtn" id="chat-minimize-btn" onclick="event.stopPropagation(); toggleChat()"
+          title="Minimize">
+          <svg id="chat-min-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <!-- messages injected here -->
+    </div>
+
+    <div class="typing-bar" id="typing-bar"></div>
+
+    <div class="chat-input-area">
+      <div class="chat-toolbar">
+        <button class="chat-tool-btn" onclick="toggleQuickReactions()" title="Quick reactions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
+          </svg>
+        </button>
+        <button class="chat-tool-btn" onclick="insertFormatting('**')" title="Bold">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M6 4h8a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" />
+            <path d="M6 12h9a4 4 0 0 1 4 4 4 4 0 0 1-4 4H6z" />
+          </svg>
+        </button>
+        <button class="chat-tool-btn" onclick="insertFormatting('_')" title="Italic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="19" y1="4" x2="10" y2="4" />
+            <line x1="14" y1="20" x2="5" y2="20" />
+            <line x1="15" y1="4" x2="9" y2="20" />
+          </svg>
+        </button>
+        <button class="chat-tool-btn" onclick="insertFormatting('`')" title="Code">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6" />
+            <polyline points="8 6 2 12 8 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="quick-reactions" id="quick-reactions">
+        <button class="qr-btn" onclick="sendReaction('👍')">👍</button>
+        <button class="qr-btn" onclick="sendReaction('👀')">👀</button>
+        <button class="qr-btn" onclick="sendReaction('🔥')">🔥</button>
+        <button class="qr-btn" onclick="sendReaction('✅')">✅</button>
+        <button class="qr-btn" onclick="sendReaction('❓')">❓</button>
+        <button class="qr-btn" onclick="sendReaction('😂')">😂</button>
+        <button class="qr-btn" onclick="sendReaction('❤️')">❤️</button>
+        <button class="qr-btn" onclick="sendReaction('🎉')">🎉</button>
+      </div>
+      <div class="chat-row">
+        <textarea class="chat-textarea" id="chat-input" placeholder="Message…" rows="1" onkeydown="chatKeyDown(event)"
+          oninput="chatInputChange(this)"></textarea>
+        <button class="chat-send-btn" id="chat-send-btn" onclick="sendMessage()" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAB when chat is closed -->
+  <button class="chat-fab" id="chat-fab" onclick="openChat()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span class="unread-badge" id="unread-badge">0</span>
+  </button>
+
+  <script>
+    // ══════════════════════════════════════════════════
+    // CONFIG
+    // ══════════════════════════════════════════════════
+    const WS_URL = (() => {
+      const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+      return `${proto}//${location.host}`;
+    })();
+    const ICE_SERVERS = [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'turn:a.relay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:a.relay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+    ];
+
+    let ws = null, pc = null, stream = null;
+    let role = '', myToken = '', myViewerId = '';
+    let shareLink = '', viewerCount = 0;
+
+    // ══════════════════════════════════════════════════
+    // CHAT STATE
+    // ══════════════════════════════════════════════════
+    let chatOpen = false;
+    let chatMinimized = false;
+    let unreadCount = 0;
+    let chatActive = false;
+    let myName = '';
+    let typingTimer = null;
+    let isTyping = false;
+    let lastMsgSender = null;
+    let messages = []; // { id, sender, senderRole, text, time, reactions:{emoji:Set<senderId>} }
+    let msgIdCounter = 0;
+    let quickReactionsOpen = false;
+
+    function genId() { return ++msgIdCounter + '-' + Date.now(); }
+
+    // ══════════════════════════════════════════════════
+    // DEBUG
+    // ══════════════════════════════════════════════════
+    function log(msg, type = 'info') {
+      const ts = new Date().toLocaleTimeString('en', { hour12: false });
+      const line = `[${ts}] ${msg}`;
+      console.log(line);
+      ['hdbg', 'wdbg'].forEach(id => {
+        const el = document.getElementById(id); if (!el) return;
+        const d = document.createElement('p'); d.className = type; d.textContent = line;
+        el.appendChild(d); el.scrollTop = el.scrollHeight;
+      });
+    }
+    function toggleDbg(id) { document.getElementById(id).classList.toggle('show'); }
+
+    // ══════════════════════════════════════════════════
+    // ROUTING
+    // ══════════════════════════════════════════════════
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+      document.getElementById('pg-' + id).classList.add('on');
+      window.scrollTo(0, 0);
+    }
+    function sStep(n) {
+      document.querySelectorAll('#pg-share .step').forEach(x => x.classList.remove('on'));
+      document.getElementById('sh' + n)?.classList.add('on');
+    }
+    function wStep(n) {
+      document.querySelectorAll('#pg-watch .step').forEach(x => x.classList.remove('on'));
+      document.getElementById('wt' + n)?.classList.add('on');
+    }
+    function goHome() {
+      cleanup(); sStep(1); wStep(1);
+      document.getElementById('winput').value = '';
+      document.getElementById('wbtn').disabled = true;
+      hideChat();
+      showPage('home');
+    }
+
+    // ══════════════════════════════════════════════════
+    // CLEANUP
+    // ══════════════════════════════════════════════════
+    function cleanup() {
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      if (pc) { try { pc.close(); } catch (e) { } pc = null; }
+      if (ws) { try { ws.close(); } catch (e) { } ws = null; }
+      role = ''; myToken = ''; myViewerId = '';
+      chatActive = false;
+    }
+
+    // ══════════════════════════════════════════════════
+    // WEBSOCKET
+    // ══════════════════════════════════════════════════
+    function openWS(onOpen) {
+      log('Connecting: ' + WS_URL);
+      ws = new WebSocket(WS_URL);
+      ws.onopen = () => { log('WebSocket connected', 'ok'); onOpen(); };
+      ws.onerror = () => log('WebSocket error', 'err');
+      ws.onclose = e => log(`WS closed: ${e.code}`, e.code === 1000 ? 'info' : 'err');
+    }
+    function wsSend(obj) {
+      if (ws?.readyState === WebSocket.OPEN) { log('→ ' + obj.type); ws.send(JSON.stringify(obj)); }
+      else log('wsSend failed', 'err');
+    }
+
+    // ══════════════════════════════════════════════════
+    // CHAT: UI
+    // ══════════════════════════════════════════════════
+    function initChat(r) {
+      chatActive = true;
+      messages = [];
+      unreadCount = 0;
+      lastMsgSender = null;
+      myName = r === 'host' ? 'Host' : 'Viewer';
+      document.getElementById('chat-panel').classList.add('open');
+      document.getElementById('chat-fab').classList.add('visible');
+      chatOpen = true; chatMinimized = false;
+      document.getElementById('chat-messages').innerHTML = '';
+      addSystemMsg('Session started. Chat is live!');
+      updateChatSub();
+    }
+
+    function hideChat() {
+      document.getElementById('chat-panel').classList.remove('open');
+      document.getElementById('chat-fab').classList.remove('visible');
+      chatOpen = false; chatActive = false;
+    }
+
+    function toggleChat() {
+      const panel = document.getElementById('chat-panel');
+      chatMinimized = !chatMinimized;
+      panel.classList.toggle('minimized', chatMinimized);
+      const icon = document.getElementById('chat-min-icon');
+      if (chatMinimized) {
+        icon.innerHTML = '<polyline points="18 15 12 9 6 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+        chatOpen = false;
+      } else {
+        icon.innerHTML = '<path d="M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+        chatOpen = true;
+        clearUnread();
+        scrollChatBottom();
+      }
+    }
+
+    function openChat() {
+      const panel = document.getElementById('chat-panel');
+      chatMinimized = false;
+      chatOpen = true;
+      panel.classList.remove('minimized');
+      clearUnread();
+      scrollChatBottom();
+    }
+
+    function clearUnread() {
+      unreadCount = 0;
+      const badge = document.getElementById('unread-badge');
+      badge.classList.remove('show');
+      badge.textContent = '0';
+    }
+
+    function addUnread() {
+      if (chatOpen && !chatMinimized) return;
+      unreadCount++;
+      const badge = document.getElementById('unread-badge');
+      badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+      badge.classList.add('show');
+    }
+
+    function scrollChatBottom() {
+      const el = document.getElementById('chat-messages');
+      setTimeout(() => { el.scrollTop = el.scrollHeight; }, 50);
+    }
+
+    function updateChatSub() {
+      const el = document.getElementById('chat-sub');
+      const n = viewerCount;
+      el.textContent = role === 'host'
+        ? (n > 0 ? `${n} viewer${n > 1 ? 's' : ''} watching` : 'Waiting for viewers…')
+        : 'Connected to host';
+    }
+
+    function clearChat() {
+      messages = [];
+      document.getElementById('chat-messages').innerHTML = '';
+      addSystemMsg('Chat cleared.');
+    }
+
+    // ── Message rendering ──
+    function addSystemMsg(text) {
+      const el = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'msg-system msg-new';
+      div.textContent = text;
+      el.appendChild(div);
+      lastMsgSender = null;
+      scrollChatBottom();
+    }
+
+    function renderMsg(msg, animate = true) {
+      const el = document.getElementById('chat-messages');
+      const isSelf = msg.sender === myName;
+      const sameAsPrev = lastMsgSender === msg.sender;
+      lastMsgSender = msg.sender;
+
+      // Check if we should append to existing group
+      let group = null;
+      if (sameAsPrev) {
+        const groups = el.querySelectorAll('.msg-group');
+        if (groups.length > 0) {
+          const lastGroup = groups[groups.length - 1];
+          if (lastGroup.dataset.sender === msg.sender) group = lastGroup;
+        }
+      }
+
+      if (!group) {
+        group = document.createElement('div');
+        group.className = 'msg-group ' + (isSelf ? 'self' : 'other');
+        group.dataset.sender = msg.sender;
+        group.dataset.msgid = msg.id;
+        if (animate) group.classList.add('msg-new');
+
+        // Meta line (name + role)
+        const meta = document.createElement('div');
+        meta.className = 'msg-meta';
+        const roleBadge = isSelf ? '' : `<span class="role-badge ${msg.senderRole === 'viewer' ? 'viewer' : ''}">${msg.senderRole}</span>`;
+        meta.innerHTML = `${msg.sender} ${roleBadge}`;
+        group.appendChild(meta);
+        el.appendChild(group);
+      }
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble' + (sameAsPrev ? ' continued' : '');
+      bubble.dataset.msgid = msg.id;
+      bubble.innerHTML = formatMsgText(msg.text);
+
+      // Reaction area
+      const reactArea = document.createElement('div');
+      reactArea.className = 'msg-reactions';
+      reactArea.id = 'reactions-' + msg.id;
+      renderReactions(reactArea, msg);
+
+      // Double-click to react
+      bubble.addEventListener('dblclick', () => showReactionPicker(msg.id));
+
+      group.appendChild(bubble);
+      group.appendChild(reactArea);
+
+      // Time
+      const time = document.createElement('div');
+      time.className = 'msg-time';
+      time.textContent = msg.time;
+      group.appendChild(time);
+
+      scrollChatBottom();
+    }
+
+    function formatMsgText(text) {
+      // Simple markdown: bold, italic, code
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\_(.+?)\_/g, '<em>$1</em>')
+        .replace(/\`(.+?)\`/g, '<code style="background:rgba(0,0,0,.08);padding:1px 4px;border-radius:4px;font-family:DM Mono,monospace;font-size:12px">$1</code>');
+    }
+
+    function renderReactions(container, msg) {
+      container.innerHTML = '';
+      if (!msg.reactions) return;
+      Object.entries(msg.reactions).forEach(([emoji, senders]) => {
+        if (!senders || senders.size === 0) return;
+        const pill = document.createElement('button');
+        pill.className = 'reaction-pill' + (senders.has(myName) ? ' mine' : '');
+        pill.innerHTML = `${emoji} <span class="reaction-count">${senders.size}</span>`;
+        pill.onclick = () => toggleReaction(msg.id, emoji);
+        container.appendChild(pill);
+      });
+    }
+
+    function showReactionPicker(msgId) {
+      // Quick inline picker
+      const emojis = ['👍', '👀', '🔥', '✅', '❓', '😂', '❤️', '🎉'];
+      const existing = document.querySelector('.inline-picker');
+      if (existing) existing.remove();
+
+      const picker = document.createElement('div');
+      picker.className = 'inline-picker';
+      picker.style.cssText = 'position:fixed;z-index:1000;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:6px;display:flex;gap:2px;box-shadow:0 4px 20px rgba(0,0,0,.12);';
+
+      const rect = (document.querySelector(`[data-msgid="${msgId}"] .msg-bubble`) || document.body).getBoundingClientRect();
+      picker.style.left = Math.min(rect.left, window.innerWidth - 220) + 'px';
+      picker.style.top = (rect.top - 50) + 'px';
+
+      emojis.forEach(e => {
+        const btn = document.createElement('button');
+        btn.textContent = e;
+        btn.style.cssText = 'font-size:18px;padding:4px 6px;border:none;background:transparent;cursor:pointer;border-radius:8px;transition:transform .15s;';
+        btn.onmouseenter = () => btn.style.transform = 'scale(1.3)';
+        btn.onmouseleave = () => btn.style.transform = '';
+        btn.onclick = () => { toggleReaction(msgId, e); picker.remove(); };
+        picker.appendChild(btn);
+      });
+
+      document.body.appendChild(picker);
+      setTimeout(() => document.addEventListener('click', () => picker.remove(), { once: true }), 10);
+    }
+
+    function toggleReaction(msgId, emoji) {
+      const msg = messages.find(m => m.id === msgId);
+      if (!msg) return;
+      if (!msg.reactions) msg.reactions = {};
+      if (!msg.reactions[emoji]) msg.reactions[emoji] = new Set();
+      if (msg.reactions[emoji].has(myName)) {
+        msg.reactions[emoji].delete(myName);
+      } else {
+        msg.reactions[emoji].add(myName);
+      }
+      // Update UI
+      const area = document.getElementById('reactions-' + msgId);
+      if (area) renderReactions(area, msg);
+      // Broadcast reaction
+      wsSend({ type: 'chat-reaction', msgId, emoji, sender: myName, token: myToken });
+    }
+
+    // ── Typing indicator ──
+    function showTyping(name) {
+      const bar = document.getElementById('typing-bar');
+      bar.innerHTML = `<div class="typing-dots"><span></span><span></span><span></span></div><span>${name} is typing…</span>`;
+    }
+    function clearTyping() {
+      document.getElementById('typing-bar').innerHTML = '';
+    }
+
+    let typingTimeout = null;
+    function handleRemoteTyping(sender) {
+      showTyping(sender);
+      clearTimeout(typingTimeout);
+      typingTimeout = setTimeout(clearTyping, 3000);
+    }
+
+    // ── Input handling ──
+    function chatInputChange(el) {
+      // Auto resize
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+      // Enable/disable send
+      document.getElementById('chat-send-btn').disabled = !el.value.trim();
+      // Typing signal
+      if (!isTyping && el.value.trim()) {
+        isTyping = true;
+        wsSend({ type: 'chat-typing', sender: myName, token: myToken });
+      }
+      clearTimeout(typingTimer);
+      typingTimer = setTimeout(() => { isTyping = false; }, 2000);
+    }
+
+    function chatKeyDown(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    }
+
+    function toggleQuickReactions() {
+      quickReactionsOpen = !quickReactionsOpen;
+      document.getElementById('quick-reactions').classList.toggle('open', quickReactionsOpen);
+    }
+
+    function sendReaction(emoji) {
+      sendMessage(emoji);
+      toggleQuickReactions();
+    }
+
+    function insertFormatting(marker) {
+      const ta = document.getElementById('chat-input');
+      const start = ta.selectionStart, end = ta.selectionEnd;
+      const selected = ta.value.slice(start, end);
+      const replacement = marker + (selected || 'text') + marker;
+      ta.value = ta.value.slice(0, start) + replacement + ta.value.slice(end);
+      ta.focus();
+      ta.setSelectionRange(start + marker.length, start + marker.length + (selected || 'text').length);
+      document.getElementById('chat-send-btn').disabled = !ta.value.trim();
+    }
+
+    function sendMessage(override) {
+      const ta = document.getElementById('chat-input');
+      const text = override || ta.value.trim();
+      if (!text) return;
+      if (!chatActive) { toast('Chat not connected'); return; }
+
+      const msg = {
+        id: genId(),
+        sender: myName,
+        senderRole: role,
+        text,
+        time: new Date().toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false }),
+        reactions: {}
+      };
+      messages.push(msg);
+      renderMsg(msg);
+
+      // Broadcast via WS
+      wsSend({ type: 'chat-msg', msg, token: myToken });
+
+      if (!override) {
+        ta.value = '';
+        ta.style.height = 'auto';
+        document.getElementById('chat-send-btn').disabled = true;
+      }
+      isTyping = false;
+    }
+
+    function receiveMessage(msg) {
+      if (!msg || !msg.text) return;
+      messages.push(msg);
+      renderMsg(msg);
+      if (!chatOpen || chatMinimized) {
+        addUnread();
+        toast(`${msg.sender}: ${msg.text.slice(0, 40)}${msg.text.length > 40 ? '…' : ''}`);
+      }
+    }
+
+    function receiveReaction(msgId, emoji, sender) {
+      const msg = messages.find(m => m.id === msgId);
+      if (!msg) return;
+      if (!msg.reactions) msg.reactions = {};
+      if (!msg.reactions[emoji]) msg.reactions[emoji] = new Set();
+      // Toggle for remote sender
+      if (msg.reactions[emoji].has(sender)) msg.reactions[emoji].delete(sender);
+      else msg.reactions[emoji].add(sender);
+      const area = document.getElementById('reactions-' + msgId);
+      if (area) renderReactions(area, msg);
+    }
+
+    // ══════════════════════════════════════════════════
+    // HOST: Capture
+    // ══════════════════════════════════════════════════
+    async function startCapture() {
+      try {
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: { frameRate: { ideal: 30 } }, audio: true
+        });
+      } catch (e) {
+        if (e.name === 'NotAllowedError') toast('Screen capture cancelled.');
+        else toast('Could not capture: ' + e.message);
+        log('Capture error: ' + e.message, 'err');
+        return;
+      }
+
+      const video = document.getElementById('host-video');
+      video.srcObject = stream;
+      video.onloadedmetadata = () => document.getElementById('host-overlay').classList.add('hidden');
+
+      sStep(2);
+      role = 'host';
+
+      stream.getVideoTracks()[0].onended = () => { log('Capture ended by user'); stopShare(); };
+
+      openWS(() => {
+        wsSend({ type: 'host' });
+        ws.onmessage = async (e) => {
+          const msg = JSON.parse(e.data);
+          log('← ' + msg.type);
+
+          if (msg.type === 'hosted') {
+            myToken = msg.token;
+            document.getElementById('htoken').textContent = myToken;
+            document.getElementById('htoken-hint').textContent = 'Tap to copy · Share with viewers';
+            setHStatus('ng', '<svg style="width:14px;height:14px;vertical-align:middle;margin-right:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Session live — share the token');
+            shareLink = location.origin + '/watch?token=' + myToken;
+            document.getElementById('share-link-url').textContent = shareLink;
+            document.getElementById('share-link-box').style.display = 'block';
+            document.getElementById('viewer-row').style.display = 'flex';
+            log('Session: ' + myToken, 'ok');
+            initChat('host');
+          }
+
+          if (msg.type === 'viewer-joined') {
+            viewerCount = msg.viewerCount;
+            updateViewerCount();
+            updateChatSub();
+            log('Viewer joined: ' + msg.viewerId, 'ok');
+            toast('A viewer joined!');
+            addSystemMsg('A viewer joined the session.');
+            await createOffer(msg.viewerId);
+          }
+
+          if (msg.type === 'answer') {
+            if (pc) try { await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp)); } catch (err) { log('SRD err: ' + err, 'err'); }
+          }
+
+          if (msg.type === 'ice') {
+            if (pc) try { await pc.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch (err) { }
+          }
+
+          if (msg.type === 'viewer-left') {
+            viewerCount = msg.viewerCount;
+            updateViewerCount();
+            updateChatSub();
+            addSystemMsg('A viewer left the session.');
+            log('Viewer left. Count: ' + viewerCount);
+          }
+
+          // ── Chat messages ──
+          if (msg.type === 'chat-msg') receiveMessage(msg.msg);
+          if (msg.type === 'chat-typing') handleRemoteTyping(msg.sender);
+          if (msg.type === 'chat-reaction') receiveReaction(msg.msgId, msg.emoji, msg.sender);
+        };
+      });
+    }
+
+    async function createOffer(viewerId) {
+      if (pc) { try { pc.close(); } catch (e) { } }
+      pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+      stream.getTracks().forEach(t => pc.addTrack(t, stream));
+      pc.onicecandidate = ev => { if (ev.candidate) wsSend({ type: 'ice', candidate: ev.candidate, viewerId }); };
+      pc.oniceconnectionstatechange = () => log('ICE: ' + pc.iceConnectionState, pc.iceConnectionState === 'failed' ? 'err' : 'info');
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      wsSend({ type: 'offer', sdp: pc.localDescription, viewerId });
+      log('Offer sent to ' + viewerId, 'ok');
+    }
+
+    function updateViewerCount() {
+      const el = document.getElementById('viewer-count-txt');
+      if (el) el.textContent = viewerCount + (viewerCount === 1 ? ' viewer watching' : ' viewers watching');
+    }
+
+    function copyToken() {
+      const t = document.getElementById('htoken').textContent.trim();
+      if (!t || t === '······') { toast('Not ready yet'); return; }
+      const fb = () => { const el = document.createElement('textarea'); el.value = t; el.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(el); el.select(); document.execCommand('copy'); el.remove(); toast('Copied: ' + t); };
+      navigator.clipboard ? navigator.clipboard.writeText(t).then(() => toast('Copied: ' + t)).catch(fb) : fb();
+    }
+
+    function copyShareLink() {
+      if (!shareLink) return;
+      const fb = () => { const el = document.createElement('textarea'); el.value = shareLink; el.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(el); el.select(); document.execCommand('copy'); el.remove(); toast('Link copied!'); };
+      navigator.clipboard ? navigator.clipboard.writeText(shareLink).then(() => toast('Link copied!')).catch(fb) : fb();
+    }
+
+    function shareWhatsApp() {
+      if (!shareLink) return;
+      window.open('https://wa.me/?text=' + encodeURIComponent('Watch my screen live: ' + shareLink), '_blank');
+    }
+
+    function setHStatus(cls, html) {
+      const el = document.getElementById('h-status'); if (!el) return;
+      el.className = 'nt n' + cls;
+      el.innerHTML = `<span class="nt-icon">${html}</span>`;
+    }
+
+    function stopShare() {
+      wsSend({ type: 'stop-share' });
+      cleanup(); hideChat(); sStep(3);
+    }
+    function resetShare() { cleanup(); sStep(1); }
+
+    // ══════════════════════════════════════════════════
+    // VIEWER: Watch
+    // ══════════════════════════════════════════════════
+    async function doWatch() {
+      const token = document.getElementById('winput').value.trim().toUpperCase();
+      if (token.length < 4) { toast('Enter the full token'); return; }
+      role = 'viewer'; myToken = token;
+      wStep(2);
+      setWStatus('na', '<span class="spin"></span> Connecting to server…');
+
+      openWS(() => {
+        wsSend({ type: 'view', token });
+
+        ws.onmessage = async (e) => {
+          const msg = JSON.parse(e.data);
+          log('← ' + msg.type);
+
+          if (msg.type === 'error') {
+            if (msg.message === 'session-not-found') {
+              showWErr(`Session not found: <strong>${token}</strong><br>Check the token and ensure the sharer has Vault Screen open.`);
+            }
+            return;
+          }
+
+          if (msg.type === 'joined') {
+            myViewerId = msg.viewerId;
+            setWStatus('na', '<span class="spin"></span> Requesting stream…');
+            wsSend({ type: 'identify', viewerId: myViewerId });
+            wsSend({ type: 'request-offer', viewerId: myViewerId });
+            log('Joined. Viewer: ' + myViewerId, 'ok');
+            initChat('viewer');
+          }
+
+          if (msg.type === 'offer') {
+            log('Got offer from host', 'ok');
+            setWStatus('na', '<span class="spin"></span> Establishing connection…');
+            pc = new RTCPeerConnection({ iceServers: ICE_SERVERS });
+            pc.onicecandidate = ev => { if (ev.candidate) wsSend({ type: 'ice', candidate: ev.candidate, viewerId: myViewerId }); };
+            pc.ontrack = (ev) => {
+              log('Got remote track!', 'ok');
+              const video = document.getElementById('watch-video');
+              if (!video.srcObject) video.srcObject = new MediaStream();
+              video.srcObject.addTrack(ev.track);
+              document.getElementById('watch-overlay').classList.add('hidden');
+              setWStatus('ng', '<svg style="width:14px;height:14px;vertical-align:middle;margin-right:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Watching live');
+              wStep(3);
+            };
+            pc.oniceconnectionstatechange = () => {
+              log('ICE: ' + pc.iceConnectionState, pc.iceConnectionState === 'failed' ? 'err' : 'info');
+              if (pc.iceConnectionState === 'failed') showWErr('WebRTC failed. Check internet on both devices.');
+            };
+            try {
+              await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+              const answer = await pc.createAnswer();
+              await pc.setLocalDescription(answer);
+              wsSend({ type: 'answer', sdp: pc.localDescription, viewerId: myViewerId });
+              log('Answer sent', 'ok');
+            } catch (err) {
+              log('SDP err: ' + err, 'err');
+              showWErr('Connection setup failed: ' + err.message);
+            }
+          }
+
+          if (msg.type === 'ice') {
+            if (pc) try { await pc.addIceCandidate(new RTCIceCandidate(msg.candidate)); } catch (err) { }
+          }
+
+          if (msg.type === 'host-stopped') {
+            log('Host stopped');
+            cleanup(); hideChat();
+            document.getElementById('wt4-msg').textContent = 'The sharer has stopped their screen share.';
+            wStep(4);
+          }
+
+          // ── Chat messages ──
+          if (msg.type === 'chat-msg') receiveMessage(msg.msg);
+          if (msg.type === 'chat-typing') handleRemoteTyping(msg.sender);
+          if (msg.type === 'chat-reaction') receiveReaction(msg.msgId, msg.emoji, msg.sender);
+        };
+      });
+    }
+
+    function setWStatus(cls, html) {
+      const el = document.getElementById('w-status'); if (!el) return;
+      el.className = 'nt n' + cls;
+      el.innerHTML = `<span class="nt-icon">${html}</span>`;
+    }
+
+    function showWErr(msg) {
+      wStep(2);
+      const ws2 = document.getElementById('w-status'); if (ws2) ws2.style.display = 'none';
+      const el = document.getElementById('werr');
+      el.style.display = 'block';
+      el.innerHTML = `<div class="nt nr"><span class="nt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></span><span>${msg}</span></div>
+        <button class="btn btn-dark" style="margin-top:10px" onclick="cleanup();wStep(1);document.getElementById('werr').style.display='none';const s=document.getElementById('w-status');if(s){s.style.display='flex';s.className='nt na';}">
+          Try again
+        </button>`;
+    }
+
+    function stopWatch() { cleanup(); hideChat(); wStep(4); document.getElementById('wt4-msg').textContent = 'You left the session.'; }
+    function resetWatch() {
+      document.getElementById('winput').value = '';
+      document.getElementById('wbtn').disabled = true;
+      wStep(1);
+    }
+
+    function goFullscreen() {
+      const v = document.getElementById('watch-video');
+      if (v.requestFullscreen) v.requestFullscreen();
+      else if (v.webkitRequestFullscreen) v.webkitRequestFullscreen();
+    }
+
+    // ══════════════════════════════════════════════════
+    // URL ROUTING
+    // ══════════════════════════════════════════════════
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const t = params.get('token');
+      if (t && t.length >= 4) {
+        showPage('watch');
+        const input = document.getElementById('winput');
+        input.value = t.toUpperCase().slice(0, 6);
+        document.getElementById('wbtn').disabled = false;
+      }
+    });
+
+    // ══════════════════════════════════════════════════
+    // SERVER-SIDE CHAT RELAY (patch server.js)
+    // ══════════════════════════════════════════════════
+    // NOTE: The server needs to relay chat-msg, chat-typing, chat-reaction
+    // messages to all other participants. Add this to server.js ws.on('message'):
+    //
+    // if (['chat-msg','chat-typing','chat-reaction'].includes(type)) {
+    //   broadcast(currentToken, msg, ws);
+    // }
+    //
+    // The broadcast() function already exists in server.js.
+
+    // ══════════════════════════════════════════════════
+    // TOAST
+    // ══════════════════════════════════════════════════
+    function toast(msg) {
+      document.querySelectorAll('.vmsg').forEach(t => t.remove());
+      const t = document.createElement('div');
+      t.className = 'vmsg';
+      t.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(10px);background:#0c1a0c;color:#fff;padding:10px 18px;border-radius:100px;font-size:13px;font-weight:600;z-index:9999;opacity:0;transition:all .25s cubic-bezier(.34,1.56,.64,1);max-width:88vw;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none;font-family:DM Sans,sans-serif;';
+      t.textContent = msg;
+      document.body.appendChild(t);
+      requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)'; });
+      setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(8px)'; setTimeout(() => t.remove(), 300); }, 3200);
+    }
+  </script>
+</body>
+
+</html>
